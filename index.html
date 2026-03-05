@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Kiskeya | Tu futuro financiero, a tu lado</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        
+        :root {
+            --primary: #003087;
+            --secondary: #00a651;
+            --accent: #ffd700;
+        }
+        
+        /* Header fijo */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo::before {
+            content: "🌟";
+            font-size: 32px;
+        }
+        
+        /* Menú principal */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        /* Dropdowns */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            min-width: 220px;
+            top: 100%;
+            left: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 100;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        .dropdown-content a:hover {
+            background: #f0f7ff;
+            padding-left: 25px;
+            color: var(--primary);
+        }
+        
+        /* Botones header */
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-login {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-login:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-app {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-app:hover {
+            background: #008c44;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(0,48,135,0.85), rgba(0,48,135,0.85)), url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 160px 20px 100px;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Secciones principales */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Grid de tarjetas */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        /* Menú móvil */
+        .mobile-menu {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+            
+            .mobile-menu:checked ~ nav ul {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: block;
+                cursor: pointer;
+                font-size: 28px;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: #003087;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .footer-col a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-col a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <!-- Logo original -->
+            <a href="#" class="logo">Banco Kiskeya</a>
+            
+            <!-- Menú principal con dropdowns (funcionalidad CSS) -->
+            <nav>
+                <input type="checkbox" id="mobile-menu" class="mobile-menu" style="display:none;">
+                <label for="mobile-menu" class="hamburger">☰</label>
+                
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    
+                    <!-- Opción 1: Para Ti -->
+                    <li><a href="#para-ti">Para Ti</a></li>
+                    
+                    <!-- Opción 2: Empresas -->
+                    <li><a href="#empresas">Empresas</a></li>
+                    
+                    <!-- Opción 3: Productos (dropdown) -->
+                    <li class="dropdown">
+                        <a href="#productos">Productos ▼</a>
+                        <div class="dropdown-content">
+                            <a href="#cuentas">Cuentas de Ahorro y Corriente</a>
+                            <a href="#tarjetas">Tarjetas de Crédito y Débito</a>
+                            <a href="#prestamos">Préstamos Personales</a>
+                            <a href="#inversiones">Inversiones y Fondos</a>
+                        </div>
+                    </li>
+                    
+                    <!-- Opción 4: Banca Digital -->
+                    <li><a href="#banca-digital">Banca Digital</a></li>
+                    
+                    <!-- Opción 5: Seguros -->
+                    <li><a href="#seguros">Seguros</a></li>
+                    
+                    <!-- Opción 6: Blog y Noticias -->
+                    <li><a href="#blog">Blog y Noticias</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Acciones -->
+            <div class="header-actions">
+                <a href="#" class="btn btn-login">Acceso Clientes</a>
+                <a href="#" class="btn btn-app">Descarga App</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO (similar a banner principal) -->
+    <section id="inicio" class="hero">
+        <h1>Tu futuro financiero,<br>está más cerca que nunca</h1>
+        <p>Descubre soluciones inteligentes, seguras y 100% digitales diseñadas para ti y tu familia en República Dominicana.</p>
+        <a href="#para-ti" class="btn" style="background:white; color:var(--primary); padding:15px 35px; font-size:1.2rem;">Explorar productos</a>
+    </section>
+
+    <!-- SECCIÓN 1: PARA TI (contenido de texto original) -->
+    <section id="para-ti">
+        <h2 class="section-title">Para Ti - Soluciones Personales</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://picsum.photos/id/201/600/400" alt="Cuentas personales">
+                <div class="card-content">
+                    <h3>Cuentas Inteligentes</h3>
+                    <p>Administra tu dinero con cero comisiones en transferencias locales. Incluye alertas en tiempo real y presupuestos automáticos.</p>
+                    <a href="#" class="btn" style="background:var(--secondary); color:white; display:inline-block; margin-top:15px;">Abrir cuenta gratis</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/id/237/600/400" alt="Préstamos">
+                <div class="card-content">
+                    <h3>Préstamos Rápidos</h3>
+                    <p>Desde RD$50,000 hasta RD$5 millones con aprobación en minutos. Tasas desde 8.9% anual. Ideal para estudios, hogar o vehículo.</p>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:40px; font-size:1.1rem;">Más de 450,000 dominicanos ya confían en nosotros para crecer su patrimonio.</p>
+    </section>
+
+    <!-- SECCIÓN 2: EMPRESAS -->
+    <section id="empresas" style="background:#f0f7ff;">
+        <h2 class="section-title">Para Empresas - Crece con nosotros</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Cuenta Empresarial</h3>
+                    <p>Acceso ilimitado a transferencias internacionales, nómina automática y reportes financieros en tiempo real. Sin costo de mantenimiento el primer año.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Financiamiento PYME</h3>
+                    <p>Préstamos hasta RD$20 millones para expansión. Asesoría gratuita de expertos en comercio exterior.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: PRODUCTOS (con sub-opciones) -->
+    <section id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        
+        <div id="cuentas">
+            <h3 style="color:var(--primary); margin-bottom:20px;">Cuentas de Ahorro y Corriente</h3>
+            <p>Elige entre nuestra cuenta Kiskeya Plus (rendimiento 6.5% anual) o cuenta corriente con chequera digital. Depósitos instantáneos desde la app.</p>
+        </div>
+        
+        <div id="tarjetas" style="margin-top:60px;">
+            <h3 style="color:var(--primary); margin-bottom:20px;">Tarjetas de Crédito y Débito</h3>
+            <p>Tarjeta Visa Kiskeya Black con 5% cashback en supermercados y viajes. Sin anualidad el primer año.</p>
+        </div>
+        
+        <div id="prestamos" style="margin-top:60px;">
+            <h3 style="color:var(--primary); margin-bottom:20px;">Préstamos Personales</h3>
+            <p>Pre-aprobación inmediata. Plazos de 12 a 72 meses. Calculadora integrada en la app.</p>
+        </div>
+        
+        <div id="inversiones" style="margin-top:60px;">
+            <h3 style="color:var(--primary); margin-bottom:20px;">Inversiones y Fondos</h3>
+            <p>Fondos de inversión desde RD$1,000. Rendimientos históricos del 9-12% anual. Asesor virtual disponible 24/7.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: BANCA DIGITAL -->
+    <section id="banca-digital" style="background:#003087; color:white;">
+        <h2 class="section-title" style="color:white;">Banca Digital 100% Segura</h2>
+        <div class="grid">
+            <div class="card" style="background:rgba(255,255,255,0.1); color:white;">
+                <div class="card-content">
+                    <h3>App Kiskeya</h3>
+                    <p>Transfiere, paga servicios y QR en segundos. Biometría facial y huella. Más de 1.2 millones de descargas.</p>
+                </div>
+            </div>
+            <div class="card" style="background:rgba(255,255,255,0.1); color:white;">
+                <div class="card-content">
+                    <h3>Kiskeya Pay</h3>
+                    <p>Paga con tu celular sin contacto. Compatible con todos los comercios del país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: SEGUROS -->
+    <section id="seguros">
+        <h2 class="section-title">Seguros Protege tu futuro</h2>
+        <p style="text-align:center; max-width:800px; margin:0 auto 40px;">Desde protección de vida hasta seguro vehicular con cobertura total. Prima desde RD$299/mes.</p>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Seguro de Vida</h3>
+                    <p>Cobertura hasta RD$10 millones para tu familia.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Seguro Hogar</h3>
+                    <p>Protege tu casa contra incendios, robos y desastres naturales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: BLOG Y NOTICIOS -->
+    <section id="blog" style="background:#f8f9fa;">
+        <h2 class="section-title">Blog y Noticias</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>¿Cómo ahorrar en tiempos de inflación?</h3>
+                    <p>5 estrategias probadas por nuestros expertos financieros.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>La revolución de los pagos QR en RD</h3>
+                    <p>Todo lo que necesitas saber sobre la nueva forma de pagar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Banco Kiskeya</h4>
+                <p>Proyecto original creado para fines educativos.<br>
+                Inspirado en la arquitectura limpia y funcional de sitios bancarios dominicanos.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces rápidos</h4>
+                <a href="#para-ti">Para Ti</a>
+                <a href="#empresas">Empresas</a>
+                <a href="#productos">Productos</a>
+                <a href="#banca-digital">Banca Digital</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>📍 Santo Domingo, República Dominicana<br>
+                📞 809-555-1234<br>
+                ✉️ info@bancoKiskeya.do</p>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Protección al usuario</a>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:50px; opacity:0.7; font-size:0.9rem;">
+            © 2026 Banco Kiskeya - Nelson Mendoza 100643232. 
+        </p>
+    </footer>
+
+    <script>
+        // scroll suave 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
